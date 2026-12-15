@@ -1,5 +1,5 @@
 name: 故障起票
-description: 故障発生時に登録する
+description: 故障を発生都度登録する
 labels: [bug]
 body:
   - type: textarea
@@ -19,7 +19,7 @@ body:
     attributes:
       label: 関連Test ID
   - type: textarea
-    id: related_urls
+    id: related_url
     attributes:
       label: 関連テストIssue URL
   - type: textarea
