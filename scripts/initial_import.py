@@ -76,19 +76,72 @@ def get_options(field):
     return {x['name'] for x in field.get('options', [])}
 
 def check_fields(headers, rows, fields):
-    needed = {FIELD_MAP[k] for k in headers if any((r.get(k) or '').strip() for r in rows)}
+    needed = {
+        FIELD_MAP[k]
+        for k in headers
+        if any((r.get(k) or '').strip() for r in rows)
+    }
+
     missing = needed - set(fields)
-    if missing: raise ValueError('Missing Project fields: '+', '.join(sorted(missing)))
+    if missing:
+        raise ValueError(
+            'Missing Project fields: ' + ', '.join(sorted(missing))
+        )
+
     for name in needed:
         f = fields[name]
-        expected = 'DATE' if name in DATE_FIELDS else 'SINGLE_SELECT' if name in SELECT_FIELDS else 'TEXT'
-        actual = (f.get('dataType') or f.get('type') or '').upper()
-        if actual and actual != expected: raise ValueError(f'Field {name}: expected {expected}, actual {actual}')
+
+        expected = (
+            'DATE' if name in DATE_FIELDS
+            else 'SINGLE_SELECT' if name in SELECT_FIELDS
+            else 'TEXT'
+        )
+
+        actual = (f.get('dataType') or '').upper()
+        object_type = (f.get('type') or '').upper()
+
+        if actual:
+            if actual != expected:
+                raise ValueError(
+                    f'Field {name}: expected {expected}, actual {actual}'
+                )
+
+        elif object_type == 'PROJECTV2SINGLESELECTFIELD':
+            if expected != 'SINGLE_SELECT':
+                raise ValueError(
+                    f'Field {name}: expected {expected}, '
+                    f'actual SINGLE_SELECT'
+                )
+
+        elif object_type == 'PROJECTV2ITERATIONFIELD':
+            raise ValueError(
+                f'Field {name}: iteration field is not supported'
+            )
+
+        else:
+            print(
+                f'WARNING: {name}: actual data type could not '
+                f'be verified ({object_type})'
+            )
+
         if name in SELECT_FIELDS:
             options = get_options(f)
+
             if options:
-                values = {r[k].strip() for r in rows for k in headers if FIELD_MAP[k]==name and (r.get(k) or '').strip()}
-                if values-options: raise ValueError(f'Field {name}: missing select choices {values-options}')
+                values = {
+                    r[k].strip()
+                    for r in rows
+                    for k in headers
+                    if FIELD_MAP[k] == name
+                    and (r.get(k) or '').strip()
+                }
+
+                if values - options:
+                    raise ValueError(
+                        f'Field {name}: missing select choices '
+                        f'{values - options}'
+                    )
+
     return needed
 
 def body(row):
