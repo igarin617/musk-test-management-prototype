@@ -1,0 +1,123 @@
+[
+  {
+    "name": "Test ID",
+    "type": "TEXT"
+  },
+  {
+    "name": "Team",
+    "type": "SINGLE_SELECT",
+    "options": [
+      "AI基盤",
+      "機能開発",
+      "共通基盤"
+    ]
+  },
+  {
+    "name": "Phase",
+    "type": "SINGLE_SELECT",
+    "options": [
+      "ITB",
+      "ST"
+    ]
+  },
+  {
+    "name": "Planned Date",
+    "type": "DATE"
+  },
+  {
+    "name": "Actual Date",
+    "type": "DATE"
+  },
+  {
+    "name": "Test Result",
+    "type": "SINGLE_SELECT",
+    "options": [
+      "-",
+      "未",
+      "OK",
+      "NG",
+      "保",
+      "外"
+    ]
+  },
+  {
+    "name": "確認項目No",
+    "type": "TEXT"
+  },
+  {
+    "name": "テスト区分1",
+    "type": "TEXT"
+  },
+  {
+    "name": "テスト区分2",
+    "type": "TEXT"
+  },
+  {
+    "name": "テスト区分3",
+    "type": "TEXT"
+  },
+  {
+    "name": "テスト区分4",
+    "type": "TEXT"
+  },
+  {
+    "name": "テスト実行手順",
+    "type": "TEXT"
+  },
+  {
+    "name": "PTN",
+    "type": "TEXT"
+  },
+  {
+    "name": "テスト観点",
+    "type": "TEXT"
+  },
+  {
+    "name": "確認項目",
+    "type": "TEXT"
+  },
+  {
+    "name": "期待値",
+    "type": "TEXT"
+  },
+  {
+    "name": "備考",
+    "type": "TEXT"
+  },
+  {
+    "name": "不要ケース",
+    "type": "TEXT"
+  },
+  {
+    "name": "テスト観点ID",
+    "type": "TEXT"
+  },
+  {
+    "name": "同値分割",
+    "type": "TEXT"
+  },
+  {
+    "name": "境界値分析",
+    "type": "TEXT"
+  },
+  {
+    "name": "デシジョンテーブル",
+    "type": "TEXT"
+  },
+  {
+    "name": "状態遷移",
+    "type": "TEXT"
+  },
+  {
+    "name": "全網羅",
+    "type": "TEXT"
+  },
+  {
+    "name": "2因子間網羅",
+    "type": "TEXT"
+  },
+  {
+    "name": "水準網羅",
+    "type": "TEXT"
+  }
+]

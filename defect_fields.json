@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Bug ID",
+    "type": "TEXT"
+  },
+  {
+    "name": "Team",
+    "type": "SINGLE_SELECT",
+    "options": [
+      "AI基盤",
+      "機能開発",
+      "共通基盤"
+    ]
+  },
+  {
+    "name": "Detection Phase",
+    "type": "SINGLE_SELECT",
+    "options": [
+      "ITB",
+      "ST"
+    ]
+  },
+  {
+    "name": "Severity",
+    "type": "SINGLE_SELECT",
+    "options": [
+      "重大",
+      "高",
+      "中",
+      "低"
+    ]
+  },
+  {
+    "name": "Due Date",
+    "type": "DATE"
+  },
+  {
+    "name": "Cause Phase",
+    "type": "TEXT"
+  }
+]
