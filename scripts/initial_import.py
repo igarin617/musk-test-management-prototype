@@ -218,7 +218,7 @@ def run(args):
         if previous and previous.get('status')=='completed':continue
         url=previous['url'] if previous and args.resume and previous.get('url') else None
         if not url:
-            url=gh('issue','create','--repo',repo,'--title',issue_title(row),'--body',body(row),'--label',config['test_label'])
+            url=gh('issue','create','--repo',repo,'--title',issue_title(row),'--body',body(row))
             append_manifest(manifest_path,{'test_id':tid,'url':url,'status':'issue_created'})
         try:
             gh('project','item-add',project,'--owner',owner,'--url',url)
