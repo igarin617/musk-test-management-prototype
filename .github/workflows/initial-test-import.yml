@@ -12,11 +12,6 @@ on:
         required: true
         default: false
         type: boolean
-      confirm_initial:
-        description: Enter INITIAL to authorize one-time import
-        required: false
-        default: ''
-        type: string
 permissions:
   contents: read
 jobs:
@@ -38,7 +33,6 @@ jobs:
         env:
           CSV_PATH: ${{ inputs.csv_path }}
           APPLY: ${{ inputs.apply }}
-          CONFIRM: ${{ inputs.confirm_initial }}
         run: |
           set -euo pipefail
           case "$CSV_PATH" in
@@ -46,10 +40,6 @@ jobs:
             *) echo 'Only test-data/*.csv is permitted' >&2; exit 1;;
           esac
           if [ "$APPLY" = 'true' ]; then
-            if [ "$CONFIRM" != 'INITIAL' ]; then
-              echo 'Type INITIAL in confirm_initial before applying' >&2
-              exit 1
-            fi
             python scripts/initial_import.py --csv "$CSV_PATH" --apply --confirm-initial
           else
             python scripts/initial_import.py --csv "$CSV_PATH" --check-remote
