@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font: 15px/1.55 "Yu Gothic UI", Meiryo, sans-serif; color: #182a39; background: #eff3f5; }
+body { margin: 0; }
+main { max-width: 1240px; margin: auto; padding: 32px 24px 52px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 2px solid #164e57; }
+h1 { font-size: clamp(1.45rem, 4vw, 2.15rem); margin: 0 0 4px; letter-spacing: .015em; }
+h2 { margin: 0 0 5px; font-size: 1.15rem; }
+p { margin: 0; color: #4c5d6b; }
+button, input, select { font: inherit; border: 1px solid #aab8bf; border-radius: 5px; padding: 7px 10px; background: #fff; color: inherit; }
+button { background: #164e57; border-color: #164e57; color: #fff; cursor: pointer; white-space: nowrap; }
+button:disabled { opacity: .5; cursor: default; }
+button:hover:not(:disabled) { background: #103b42; }
+:focus-visible { outline: 3px solid #247e92; outline-offset: 2px; }
+form { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 20px 0 10px; }
+label { display: grid; gap: 4px; font-weight: 650; }
+#notice:not(:empty) { color: #8b3f14; padding: 7px 0 13px; }
+#metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(143px, 1fr)); gap: 10px; margin: 15px 0; }
+.metric, .panel { background: #fff; border: 1px solid #d7e1e5; border-radius: 8px; }
+.metric { padding: 13px 15px; }
+.metric strong { font-size: 1.75rem; display: block; font-variant-numeric: tabular-nums; }
+.panel { margin-top: 15px; padding: 17px 19px; }
+.table-wrap { margin-top: 12px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td { padding: 9px 10px; border-bottom: 1px solid #e1e7eb; }
+th { background: #edf4f5; white-space: nowrap; }
+td { vertical-align: top; font-variant-numeric: tabular-nums; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+a { color: #125d70; }
+.red { color: #a02438; font-weight: 700; }
+.yellow { color: #835111; font-weight: 700; }
+.green { color: #1b6249; font-weight: 700; }
+.chart { margin-top: 10px; width: 100%; height: auto; max-height: 280px; display: block; }
+.legend { display: flex; gap: 24px; justify-content: center; }
+.legend span::before { content: ""; display: inline-block; width: 21px; margin-right: 6px; border-top: 3px var(--series-line) var(--series-color); vertical-align: middle; }
+
+@media (max-width: 580px) {
+  main { padding: 20px 12px; }
+  header { align-items: start; flex-direction: column; }
+  .panel { padding: 12px; }
+  #metrics { grid-template-columns: repeat(2, 1fr); }
+}
