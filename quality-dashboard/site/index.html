@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>結合テスト 品質ダッシュボード</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>結合テスト 品質ダッシュボード</h1>
+      <p id="source"></p>
+    </div>
+    <button id="download" type="button">集計結果を保存</button>
+  </header>
+  <form id="filters" aria-label="集計条件">
+    <label>開始日<input type="date" id="from" required></label>
+    <label>終了日<input type="date" id="to" required></label>
+    <label>チーム<select id="team"></select></label>
+    <label>工程<select id="phase"></select></label>
+  </form>
+  <p id="notice" role="status"></p>
+  <div id="results">
+    <section id="metrics" aria-label="主な指標"></section>
+    <section class="panel">
+      <h2>試験の累計予実</h2>
+      <p>期間内の予定日と実施日をもとに、日ごとに累計します。</p>
+      <div id="trend"></div>
+    </section>
+    <section class="panel">
+      <h2>チーム・工程別の品質状況</h2>
+      <p>計画達成率は、期間内に予定した項目のうち終了日までに実施済みの割合です。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">チーム</th><th scope="col">工程</th><th scope="col">予定</th><th scope="col">実施</th><th scope="col">計画達成率</th><th scope="col">NG</th><th scope="col">重大未解決</th><th scope="col">品質判定</th><th scope="col">判定根拠・対応</th></tr></thead>
+        <tbody id="groups"></tbody>
+      </table></div>
+    </section>
+    <section class="panel">
+      <h2>対応が必要な故障</h2>
+      <p>期間終了時点の未解決故障のうち、重大または期限超過のものを表示します。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">故障</th><th scope="col">チーム</th><th scope="col">工程</th><th scope="col">重大度</th><th scope="col">期限</th></tr></thead>
+        <tbody id="defects"></tbody>
+      </table></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
