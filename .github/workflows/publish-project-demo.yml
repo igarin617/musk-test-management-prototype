@@ -1,0 +1,40 @@
+name: 公開デモを更新
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-quality-demo-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build from public Projects
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_DEMO_PROJECT_READ_TOKEN }}
+        run: |
+          : "${GH_TOKEN:?Configure PUBLIC_DEMO_PROJECT_READ_TOKEN first}"
+          python quality-dashboard/scripts/build-published-demo.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: quality-dashboard/dist-demo
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish
